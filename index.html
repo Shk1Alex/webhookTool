@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <title>HMAC-SHA256 Tool</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h2>HMAC-SHA256 Tool</h2>
+
+      <div class="tabs">
+        <button id="btnGen" class="active" data-tab="generate">Generate</button>
+        <button id="btnVer" data-tab="verify">Verify</button>
+      </div>
+
+      <!-- GENERATE -->
+      <div id="generate" class="tab active">
+        <label>Webhook Body</label>
+        <textarea id="genBody"></textarea>
+
+        <label>Signing Key</label>
+        <input id="genKey" />
+
+        <div class="info">
+          Hash Function: <b>SHA-256</b><br />
+          Output MAC Format: <b>Base64</b>
+        </div>
+
+        <button class="primary" id="btnGenerate">Generate</button>
+
+        <label>Generated MAC</label>
+        <textarea id="genResult" readonly></textarea>
+      </div>
+
+      <!-- VERIFY -->
+      <div id="verify" class="tab">
+        <label>Webhook Body</label>
+        <textarea id="verBody"></textarea>
+
+        <label>Signing Key</label>
+        <input id="verKey" />
+
+        <label>Enter Provided MAC (Base64)</label>
+        <input id="verProvided" />
+
+        <div class="info">
+          Hash Function: <b>SHA-256</b><br />
+          MAC Format: <b>Base64</b>
+        </div>
+
+        <button class="primary" id="btnVerify">Verify</button>
+
+        <label>Computed MAC (Base64)</label>
+        <textarea id="verComputed" readonly></textarea>
+
+        <div id="verResult" class="result"></div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
